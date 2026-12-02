@@ -46,7 +46,7 @@ from .theory import (
     x_star_from_mu,
 )
 
-__version__ = "2.0.0"
+__version__ = "3.0.0"
 
 __all__ = [
     "Baseline",

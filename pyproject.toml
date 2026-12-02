@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "closed-mitosis-identifiability"
-version = "2.0.0"
+version = "3.0.0"
 description = "Reproducible analytical theory for spindle-nuclear-envelope mechanics and transmitted confinement during closed mitosis."
 readme = "README.md"
 license = { text = "MIT" }
