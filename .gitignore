@@ -1,9 +1,31 @@
-﻿# Generated outputs and local development files
-figures/
-results/
+# Python / local environment
 __pycache__/
 *.py[cod]
 *.egg-info/
+build/
+dist/
 .pytest_cache/
 .venv/
 venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Generated outputs (regenerate with the scripts in scripts/)
+figures/
+results/
+
+# Archived, non-publication figure script
+scripts/archive_figures.py
+
+# Manuscript, notes, and submission bundles
+manuscript/
+docs/
+*.docx
+*.tex
+*.pdf
+*.zip
+overleaf_submission/
+latex_dropin/
