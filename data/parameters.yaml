@@ -53,10 +53,11 @@ nuclear_envelope:
     value: 0.013
     unit: pN/nm
     note: >-
-      Per-bilayer actual tension T_NE/sigma_NE, inferred from the fitted
-      fitted membrane tension-to-bending ratio of 65 um^-2 (Lim 2007) / sigma_NE per-bilayer bending modulus B1=65 um^-2 (Lim & Huber 2009)
-      with the assumed per-bilayer B1. Provenance only -- pairs with
-      kappa_bilayer, never with kappa_effective_NE.
+      Per-bilayer tension (T_NE in Lim 2007; sigma_NE in Lim & Huber 2009
+      Eq. 76): the fitted tension-to-bending ratio of 65 um^-2 (Lim 2007)
+      times the per-bilayer bending modulus B1=200 pN*nm (Lim & Huber 2009),
+      i.e. 65 um^-2 x 200 pN*nm = 0.013 pN/nm. Provenance only -- pairs
+      with kappa_bilayer, never with kappa_effective_NE.
     source_doi: [10.1371/journal.pone.0000948, 10.1016/j.bpj.2008.10.074]
     status: DERIVED
 
