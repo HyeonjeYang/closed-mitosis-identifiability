@@ -1,0 +1,23 @@
+{
+  "title": "closed-mitosis-identifiability: code for \"Nuclear-envelope calibration limits inference of a confinement threshold in closed mitosis\"",
+  "upload_type": "software",
+  "description": "Analytical model, parameter file with sources, analysis scripts, and tests that reproduce every number, table, and code-generated figure in the manuscript \"Nuclear-envelope calibration limits inference of a confinement threshold in closed mitosis\".",
+  "creators": [
+    {
+      "name": "Yang, Hyeonje",
+      "orcid": "0009-0007-5151-0528",
+      "affiliation": "Department of Biological Sciences, Seoul National University"
+    }
+  ],
+  "license": "MIT",
+  "version": "3.0.0",
+  "access_right": "open",
+  "keywords": [
+    "closed mitosis",
+    "nuclear envelope mechanics",
+    "mitotic spindle",
+    "membrane tether",
+    "mechanical confinement",
+    "parameter identifiability"
+  ]
+}

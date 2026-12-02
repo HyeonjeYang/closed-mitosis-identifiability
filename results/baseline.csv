@@ -1,0 +1,2 @@
+kappa_eff_pN_nm,sigma_eff_pN_nm,F_b_pN,f0_pN,mu,p_star_Pa,Tcrit_170Pa,Tcrit_600Pa,Tcrit_890Pa,E_Fb,E_kappa,E_sigma,threshold_status,confinement_induced_crossing,parameter_convention,scope
+400.0,0.026,31.0,28.655734,1.08180792,112.958835,0.664464,0.188265,0.12692,15.107926,-8.053963,-6.053963,POSITIVE_PRESSURE_CROSSING,REQUIRED,LIM_EFFECTIVE_WHOLE_NE,ILLUSTRATIVE_BASELINE; not a universal biological measurement

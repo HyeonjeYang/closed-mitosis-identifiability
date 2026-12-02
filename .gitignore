@@ -13,9 +13,12 @@ venv/
 Thumbs.db
 desktop.ini
 
-# Generated outputs (regenerate with the scripts in scripts/)
+# Generated figures (regenerate with scripts/make_figures.py)
 figures/
-results/
+
+# Results: only the CSV snapshot is versioned
+results/*
+!results/*.csv
 
 # Archived, non-publication figure script
 scripts/archive_figures.py

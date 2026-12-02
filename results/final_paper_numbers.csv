@@ -1,0 +1,18 @@
+quantity,value,unit,notes,parameter_convention
+kappa_eff (MAIN),400.0,pN*nm,PRIMARY_SOURCE_VERIFIED,LIM_EFFECTIVE_WHOLE_NE
+sigma_eff (MAIN),0.026,pN/nm,PRIMARY_SOURCE_VERIFIED,LIM_EFFECTIVE_WHOLE_NE
+kappa_bilayer (provenance only),200.0,pN*nm,PRIMARY_SOURCE_VERIFIED,LIM_EFFECTIVE_WHOLE_NE
+sigma_bilayer (provenance only),0.013,pN/nm,DERIVED,LIM_EFFECTIVE_WHOLE_NE
+"kappa (Begley Table 1, comparator only)",40.0,pN*nm,UNRESOLVED_PROVENANCE; never used as MAIN kappa,BEGLEY_UNRESOLVED_PROVENANCE
+F_b (illustrative spindle calibration),31.0,pN,MODEL_CALIBRATED,LIM_EFFECTIVE_WHOLE_NE
+f0 (zero-pressure membrane force),28.655734,pN,f0=2*pi*sqrt(2*sigma_eff*kappa_eff),LIM_EFFECTIVE_WHOLE_NE
+mu = F_b/f0,1.08180792,dimensionless,close to mu=1 -> large sensitivity,LIM_EFFECTIVE_WHOLE_NE
+p_star (illustrative),112.958835,Pa,conditional on F_b=31 pN; not a measurement,LIM_EFFECTIVE_WHOLE_NE
+Tcrit_min(170 Pa),0.664464,dimensionless,required transmission fraction,LIM_EFFECTIVE_WHOLE_NE
+Tcrit_min(600 Pa),0.188265,dimensionless,required transmission fraction,LIM_EFFECTIVE_WHOLE_NE
+Tcrit_min(890 Pa),0.12692,dimensionless,required transmission fraction,LIM_EFFECTIVE_WHOLE_NE
+E_Fb (exact elasticity),15.107926,dimensionless,d ln(p*)/d ln(F_b),LIM_EFFECTIVE_WHOLE_NE
+E_kappa (exact elasticity),-8.053963,dimensionless,d ln(p*)/d ln(kappa),LIM_EFFECTIVE_WHOLE_NE
+E_sigma (exact elasticity),-6.053963,dimensionless,d ln(p*)/d ln(sigma),LIM_EFFECTIVE_WHOLE_NE
+L_star (F_b(L)=f0),5.100909,um,below S. pombe 12-15 um range,LIM_EFFECTIVE_WHOLE_NE
+threshold_status,POSITIVE_PRESSURE_CROSSING,categorical,mu>1 => POSITIVE_PRESSURE_CROSSING,LIM_EFFECTIVE_WHOLE_NE

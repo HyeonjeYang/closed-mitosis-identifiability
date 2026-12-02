@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+title: "closed-mitosis-identifiability: code for \"Nuclear-envelope calibration limits inference of a confinement threshold in closed mitosis\""
+type: software
+authors:
+  - family-names: "Yang"
+    given-names: "Hyeonje"
+    orcid: "https://orcid.org/0009-0007-5151-0528"
+    affiliation: "Department of Biological Sciences, Seoul National University"
+license: MIT
+repository-code: "https://github.com/HyeonjeYang/closed-mitosis-identifiability"
+version: 3.0.0
+keywords:
+  - closed mitosis
+  - nuclear envelope mechanics
+  - mitotic spindle
+  - membrane tether
+  - mechanical confinement
+  - parameter identifiability

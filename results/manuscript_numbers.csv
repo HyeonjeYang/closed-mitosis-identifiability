@@ -1,0 +1,105 @@
+key,quantity,value,unit,manuscript_text,location,generated_by,matches_printed
+input.kappa_eff,kappa_eff (whole NE),400.00000000000006,pN nm,400,Eq. 20; Table 1,data/parameters.yaml,True
+input.sigma_eff,sigma_eff (whole NE),0.026,pN/nm,0.026,Eq. 20; Table 1,data/parameters.yaml,True
+input.B,adopted bending modulus B,4.0000000000000004e-19,J,4.00e-19,Sec. 3.4,data/parameters.yaml,True
+input.kappa_bilayer,B1 (per bilayer),200.00000000000003,pN nm,200,Sec. 3.4; Table 1,data/parameters.yaml,True
+input.sigma_bilayer,sigma_NE (per bilayer),0.013,pN/nm,0.013,Sec. 3.4; Table 1,data/parameters.yaml,True
+input.ratio,fitted sigma_eff/kappa_eff,64.99999999999999,um^-2,65,Sec. 3.4; Sec. 3.5,data/parameters.yaml,True
+input.F_b,F_b (baseline),30.999999999999996,pN,31,Secs. 3.4-3.5; Figs. 2-4 captions,data/parameters.yaml,True
+input.F_b_table,F_b (baseline),30.999999999999996,pN,31.0,"Table 1, rows 1-3",data/parameters.yaml,True
+input.begley_kappa,kappa (Begley Table 1),40.0,pN nm,40,Sec. 3.5; Table 1,data/parameters.yaml,True
+input.begley_sigma,sigma (Begley Table 1),0.013,pN/nm,0.013,Sec. 3.5; Table 1,data/parameters.yaml,True
+input.A,buckling prefactor A,19400.0,pN um^4,1.94e4,Sec. 3.5,data/parameters.yaml,True
+input.L_high,F_b evaluation length (window high end),5.0,um,5,Sec. 3.5,data/parameters.yaml,True
+input.L_low,F_b evaluation length (window low end),4.0,um,4,Sec. 3.5; Table 1,data/parameters.yaml,True
+input.p_low,context pressure (low),170.0,Pa,170,Sec. 3.6; Fig. 4 caption,data/parameters.yaml,True
+input.p_high,context pressure (high),890.0,Pa,890,Secs. 3.5-3.8; Tables 1-2; Fig. 4 caption,data/parameters.yaml,True
+baseline.f0,f0,28.65573391436057,pN,28.656,Eq. 21,theory.f0_zero_pressure,True
+baseline.f0_2dp,f0,28.65573391436057,pN,28.66,Fig. 3 caption,theory.f0_zero_pressure,True
+baseline.mu,mu,1.08180792342103,dimensionless,1.0818,Eq. 21,theory.p_star,True
+baseline.mu_3dp,mu,1.08180792342103,dimensionless,1.082,Abstract; Figs. 2-3 captions,theory.p_star,True
+baseline.mu_2dp,mu,1.08180792342103,dimensionless,1.08,Abstract; Sec. 3.5; Table 1,theory.p_star,True
+baseline.p_star,p*,112.95883526496773,Pa,112.96,Eq. 21; Fig. S1 caption,theory.p_star,True
+baseline.p_star_0dp,p*,112.95883526496773,Pa,113,Abstract; Secs. 3.4-3.5; Fig. 3 caption; Table 1; Sec. 4,theory.p_star,True
+baseline.E_Fb,E_Fb,15.10792564448773,dimensionless,15.11,Eq. 22; Fig. 3 caption,theory.exact_elasticities,True
+baseline.E_Fb_1dp,E_Fb,15.10792564448773,dimensionless,15.1,Abstract; Sec. 4,theory.exact_elasticities,True
+baseline.E_kappa,E_kappa,-8.053962822243866,dimensionless,-8.05,Eq. 22; Fig. 3 caption,theory.exact_elasticities,True
+baseline.E_sigma,E_sigma,-6.053962822243866,dimensionless,-6.05,Eq. 22; Fig. 3 caption,theory.exact_elasticities,True
+identity.sum,E_Fb + E_kappa + E_sigma,0.9999999999999982,dimensionless,1,Eq. 17,theory.exact_elasticities,True
+identity.diff,E_kappa - E_sigma,-2.0,dimensionless,-2,Eq. 17,theory.exact_elasticities,True
+margin.kappa_at_mu1,"kappa_eff at mu=1, fitted ratio fixed",432.7231693684121,pN nm,433,Sec. 3.5,theory.p_star (mu scaling),True
+margin.kappa_at_mu1_pct,"kappa_eff increase to mu=1, fitted ratio fixed",8.180792342103004,%,8.2,Sec. 3.5,theory.p_star (mu scaling),True
+margin.single_param_pct,kappa or sigma alone increase to mu=1,17.03083831765213,%,17,Secs. 3.4-3.5,theory.p_star (mu scaling),True
+tcrit.low,T_crit at low context pressure,0.6644637368527514,dimensionless,0.664,Sec. 3.6,theory.p_star / parameters.load_confinement_range_pa,True
+tcrit.high,T_crit at high context pressure,0.12692003962355924,dimensionless,0.127,Sec. 3.6,theory.p_star / parameters.load_confinement_range_pa,True
+tcrit.high_2dp,T_crit at high context pressure,0.12692003962355924,dimensionless,0.13,Table 1,theory.p_star / parameters.load_confinement_range_pa,True
+bilayer.mu,mu (per-bilayer reading),2.16361584684206,dimensionless,2.16,Sec. 3.5; Table 1,convention_comparison.py,True
+bilayer.mu_ratio,"mu ratio, per-bilayer / whole-NE",2.0,dimensionless,2,Sec. 3.5; Sec. 4,convention_comparison.py,True
+bilayer.p_star_kPa,p* (per-bilayer reading),2.7209601668320107,kPa,2.72,Sec. 3.5,convention_comparison.py,True
+bilayer.p_star,p* (per-bilayer reading),2720.9601668320106,Pa,2721,Table 1,convention_comparison.py,True
+bilayer.Tcrit,T_crit(890 Pa) (per-bilayer reading),3.0572586144179894,dimensionless,3.06,Table 1,convention_comparison.py,True
+begley.f0,f0 (Begley pair),6.407616897765637,pN,6.4,Sec. 3.5,convention_comparison.py,True
+begley.mu,mu (Begley pair),4.83799211073462,dimensionless,4.84,Abstract; Sec. 3.5; Table 1; Sec. 4,convention_comparison.py,True
+begley.p_star_kPa,p* (Begley pair),84.7047252559935,kPa,85,Abstract; Sec. 3.5,convention_comparison.py,True
+begley.p_star,p* (Begley pair),84704.7252559935,Pa,84705,Table 1,convention_comparison.py,True
+begley.E_Fb,E_Fb (Begley pair),3.100146253150695,dimensionless,3.1,Sec. 3.5,convention_comparison.py,True
+begley.ratio,sigma/kappa (Begley pair),324.99999999999994,um^-2,325,Sec. 3.5,convention_comparison.py,True
+begley.ratio_over_lim,Begley ratio / Lim ratio,5.0,dimensionless,5,Sec. 3.5,convention_comparison.py,True
+begley.Tcrit,T_crit(890 Pa) (Begley pair),95.17384860223989,dimensionless,95.2,Table 1,convention_comparison.py,True
+length.L_star,L* where F_b(L)=f0,5.100908679559553,um,5.10,Sec. 3.5,theory.critical_length,True
+length.dlnp_dlnL,d ln p*/d ln L = -4 E_Fb,-60.43170257795092,dimensionless,-60,Sec. 3.5,theory.exact_elasticities,True
+length.F_b_low,F_b(L=4 um),75.78125,pN,75.8,Sec. 3.5; Table 1,convention_comparison.py,True
+length.mu_low,mu at L=4 um,2.644540538604837,dimensionless,2.64,Sec. 3.5; Table 1; Sec. 4,convention_comparison.py,True
+length.p_star_low_kPa,p* at L=4 um,10.934046359375623,kPa,10.9,Sec. 3.5,convention_comparison.py,True
+length.p_star_low,p* at L=4 um,10934.046359375623,Pa,10934,Table 1,convention_comparison.py,True
+length.Tcrit_low,T_crit(890 Pa) at L=4 um,12.28544534761306,dimensionless,12.3,Table 1,convention_comparison.py,True
+regime.p_star_span,"p* ratio, Begley / baseline",749.8725093730072,dimensionless,750,Sec. 3.5,convention_comparison.py,True
+regime.E_Fb_min,E_Fb away from mu=1 (min over Table 1),3.100146253150695,dimensionless,3,Sec. 3.5,convention_comparison.py,True
+regime.E_Fb_max,E_Fb away from mu=1 (max over Table 1),3.6023203050509838,dimensionless,4,Sec. 3.5,convention_comparison.py,True
+oat.rows,OAT rows,21,count,21,Sec. 3.7,robustness.deterministic_oat,True
+oat.mu_le_1,OAT rows with mu<=1,4,count,4,Sec. 3.7,robustness.deterministic_oat,True
+oat.max_p_star,max OAT p* (F_b +20%),573.3030700873671,Pa,573,Sec. 3.7,robustness.deterministic_oat,True
+oat.max_p_star_bound,max OAT p*,573.3030700873671,Pa,<890,Sec. 3.7,robustness.deterministic_oat,True
+scenario.draws,draws per scenario,1000000,count,1000000,Sec. 3.8,statistical_robustness.py,True
+scenario.seed,random seed,20261101,count,20261101,Sec. 3.8,statistical_robustness.py,True
+scenario.max_mc_se,max MC standard error of P(mu>1),0.046753862163034184,pp,<0.05,Sec. 3.8,statistical_robustness.py,True
+table2.P_mu_gt_1.RF.0.05,"P(mu>1), RF, delta=0.05",97.6918,%,97.7,Table 2,statistical_robustness.py,True
+table2.P_mu_gt_1.Ind.0.05,"P(mu>1), Ind, delta=0.05",99.32180000000001,%,99.3,Table 2,statistical_robustness.py,True
+table2.P_mu_gt_1.RF.0.1,"P(mu>1), RF, delta=0.1",81.5528,%,81.6,Table 2,statistical_robustness.py,True
+table2.P_mu_gt_1.Ind.0.1,"P(mu>1), Ind, delta=0.1",85.0649,%,85.1,Table 2,statistical_robustness.py,True
+table2.P_mu_gt_1.RF.0.2,"P(mu>1), RF, delta=0.2",67.7222,%,67.7,Table 2,statistical_robustness.py,True
+table2.P_mu_gt_1.Ind.0.2,"P(mu>1), Ind, delta=0.2",69.4531,%,69.5,Table 2,statistical_robustness.py,True
+table2.median.RF.0.05,"median p* | mu>1, RF, delta=0.05",114.91526463417999,Pa,115,Table 2,statistical_robustness.py,True
+table2.median.Ind.0.05,"median p* | mu>1, Ind, delta=0.05",113.82750673752203,Pa,114,Table 2,statistical_robustness.py,True
+table2.median.RF.0.1,"median p* | mu>1, RF, delta=0.1",146.2340612516191,Pa,146,Table 2,statistical_robustness.py,True
+table2.median.Ind.0.1,"median p* | mu>1, Ind, delta=0.1",140.14852825624575,Pa,140,Table 2,statistical_robustness.py,True
+table2.median.RF.0.2,"median p* | mu>1, RF, delta=0.2",245.71259301740946,Pa,246,Table 2,statistical_robustness.py,True
+table2.median.Ind.0.2,"median p* | mu>1, Ind, delta=0.2",234.8480384419368,Pa,235,Table 2,statistical_robustness.py,True
+table2.q975.RF.0.05,"97.5th pct p* | mu>1, RF, delta=0.05",259.8529044820562,Pa,260,Table 2,statistical_robustness.py,True
+table2.q975.Ind.0.05,"97.5th pct p* | mu>1, Ind, delta=0.05",238.3012602031169,Pa,238,Table 2,statistical_robustness.py,True
+table2.q975.RF.0.1,"97.5th pct p* | mu>1, RF, delta=0.1",458.23143905803926,Pa,458,Table 2,statistical_robustness.py,True
+table2.q975.Ind.0.1,"97.5th pct p* | mu>1, Ind, delta=0.1",404.71640895981,Pa,405,Table 2,statistical_robustness.py,True
+table2.q975.RF.0.2,"97.5th pct p* | mu>1, RF, delta=0.2",1047.9486332001795,Pa,1048,Table 2,statistical_robustness.py,True
+table2.q975.Ind.0.2,"97.5th pct p* | mu>1, Ind, delta=0.2",902.34264586053,Pa,902,Table 2,statistical_robustness.py,True
+table2.P_gt_890.RF.0.05,"P(p*>890 Pa), RF, delta=0.05",0.0,%,0.0,Table 2,statistical_robustness.py,True
+table2.P_gt_890.Ind.0.05,"P(p*>890 Pa), Ind, delta=0.05",0.0,%,0.0,Table 2,statistical_robustness.py,True
+table2.P_gt_890.RF.0.1,"P(p*>890 Pa), RF, delta=0.1",0.0,%,0.0,Table 2,statistical_robustness.py,True
+table2.P_gt_890.Ind.0.1,"P(p*>890 Pa), Ind, delta=0.1",0.0,%,0.0,Table 2,statistical_robustness.py,True
+table2.P_gt_890.RF.0.2,"P(p*>890 Pa), RF, delta=0.2",3.866499999999995,%,3.9,Table 2; Sec. 3.8,statistical_robustness.py,True
+table2.P_gt_890.Ind.0.2,"P(p*>890 Pa), Ind, delta=0.2",1.887899999999998,%,1.9,Table 2; Sec. 3.8,statistical_robustness.py,True
+scenario.P_mu_le_1.Ind.0.1,"P(mu<=1), Ind, delta=0.1",14.935100000000002,%,15,Abstract; Sec. 4,statistical_robustness.py,True
+scenario.P_mu_le_1.RF.0.1,"P(mu<=1), RF, delta=0.1",18.447199999999995,%,18,Abstract; Sec. 4,statistical_robustness.py,True
+analytic.sqrt_Ek2_Es2,sqrt(E_kappa^2 + E_sigma^2),10.075553731443115,dimensionless,10.1,Sec. 3.8,theory.exact_elasticities,True
+analytic.abs_1_minus_E_Fb,|E_kappa + E_sigma| = |1 - E_Fb|,14.10792564448773,dimensionless,14.1,Sec. 3.8,theory.exact_elasticities,True
+analytic.ln_mu0,ln mu0,0.07863364472216444,dimensionless,0.079,Eq. 26,theory.p_star,True
+analytic.normal.Ind.0.05,"normal-approx P(mu>1), Ind, delta=0.05",98.69289846994084,%,98.7,Sec. 3.8,manuscript_numbers (Eq. 26),True
+analytic.normal.Ind.0.1,"normal-approx P(mu>1), Ind, delta=0.1",86.6941172276619,%,86.7,Sec. 3.8,manuscript_numbers (Eq. 26),True
+analytic.normal.Ind.0.2,"normal-approx P(mu>1), Ind, delta=0.2",71.09027192507533,%,71.1,Sec. 3.8,manuscript_numbers (Eq. 26),True
+analytic.normal.RF.0.05,"normal-approx P(mu>1), RF, delta=0.05",97.29554951701127,%,97.3,Sec. 3.8,manuscript_numbers (Eq. 26),True
+analytic.normal.RF.0.1,"normal-approx P(mu>1), RF, delta=0.1",83.22416772179861,%,83.2,Sec. 3.8,manuscript_numbers (Eq. 26),True
+analytic.normal.RF.0.2,"normal-approx P(mu>1), RF, delta=0.2",68.49303402916075,%,68.5,Sec. 3.8,manuscript_numbers (Eq. 26),True
+analytic.normal_vs_mc,max |normal approx - Monte Carlo|,1.6713677217986032,pp,<2,Sec. 3.8,manuscript_numbers (Eq. 26),True
+analytic.delta_1sd.Ind,"delta where ln mu0 = sd(ln mu), Ind",11.120476682491251,%,11,Sec. 3.8,manuscript_numbers (Eq. 26),True
+analytic.delta_1sd.RF,"delta where ln mu0 = sd(ln mu), RF",9.63061530922992,%,9.6,Sec. 3.8,manuscript_numbers (Eq. 26),True
+target.sd_ln_mu,sd(ln mu) for one-sided 95% above mu=1,4.780586152696272,%,4.8,Sec. 4,theory.p_star,True
+target.F_b_precision,F_b precision keeping p* within 2x (ln2/E_Fb),4.587970558438951,%,4.6,Sec. 4,theory.exact_elasticities,True

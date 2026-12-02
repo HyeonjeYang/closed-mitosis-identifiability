@@ -1,0 +1,2 @@
+# csv.writer always emits CRLF; keep the versioned snapshot byte-identical on every OS.
+results/*.csv text eol=crlf
