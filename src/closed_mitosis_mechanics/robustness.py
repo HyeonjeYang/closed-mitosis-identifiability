@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from .parameters import Baseline
+from .parameters import Baseline, load_buckling_onset_window_um
 from .theory import f0_zero_pressure, mu_margin, p_star
 
 PERTURBATIONS: tuple[float, ...] = (-0.20, -0.10, -0.05, 0.0, 0.05, 0.10, 0.20)
@@ -92,8 +92,9 @@ def literature_bounded_length_scenarios(baseline: Baseline, a_pn_um4: float) -> 
     confidence interval."""
     kappa_j, sigma_npm = baseline.kappa_effective_ne_j, baseline.sigma_effective_ne_npm
     f0_pn = f0_zero_pressure(kappa_j, sigma_npm) * 1.0e12
+    low_um, high_um = load_buckling_onset_window_um()
     rows: list[LengthScenarioRow] = []
-    for label, length_um in (("ONSET_WINDOW_HIGH_END", 5.0), ("ONSET_WINDOW_LOW_END", 4.0)):
+    for label, length_um in (("ONSET_WINDOW_HIGH_END", high_um), ("ONSET_WINDOW_LOW_END", low_um)):
         f_b_pn = a_pn_um4 / (length_um**4)
         result = p_star(kappa_j, sigma_npm, f_b_pn * 1.0e-12)
         rows.append(

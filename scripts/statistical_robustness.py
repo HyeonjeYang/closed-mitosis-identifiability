@@ -12,6 +12,7 @@ from pathlib import Path
 import sys
 
 import numpy as np
+from tqdm import tqdm
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -74,7 +75,7 @@ def summarize(bound: float, rng: np.random.Generator, baseline) -> list[dict[str
 def main() -> None:
     baseline = load_baseline()
     rng = np.random.default_rng(SEED)
-    rows = [row for bound in BOUNDS for row in summarize(bound, rng, baseline)]
+    rows = [row for bound in tqdm(BOUNDS, desc="half-widths") for row in summarize(bound, rng, baseline)]
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     with OUTPUT.open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]))

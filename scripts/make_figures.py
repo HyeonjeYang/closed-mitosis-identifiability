@@ -18,6 +18,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import Patch
+from tqdm import tqdm
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
@@ -64,7 +65,7 @@ def _save(fig: plt.Figure, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, dpi=DPI, bbox_inches="tight", facecolor="white")
     plt.close(fig)
-    print(f"wrote {path.relative_to(REPO_ROOT)}")
+    tqdm.write(f"wrote {path.relative_to(REPO_ROOT)}")
 
 
 def figure_02_dimensionless_threshold() -> None:
@@ -345,10 +346,14 @@ def main() -> int:
     _style()
     MAIN_DIR.mkdir(parents=True, exist_ok=True)
     SUPP_DIR.mkdir(parents=True, exist_ok=True)
-    figure_02_dimensionless_threshold()
-    figure_03_exact_sensitivity()
-    figure_04_transmission_feasibility()
-    figure_s01_parameter_robustness()
+    figures = (
+        figure_02_dimensionless_threshold,
+        figure_03_exact_sensitivity,
+        figure_04_transmission_feasibility,
+        figure_s01_parameter_robustness,
+    )
+    for make in tqdm(figures, desc="figures"):
+        make()
     return 0
 
 

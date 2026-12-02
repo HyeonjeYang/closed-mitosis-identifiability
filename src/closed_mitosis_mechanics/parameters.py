@@ -99,6 +99,7 @@ BEGLEY_KAPPA_PATH = "nuclear_envelope.begley_kappa_unresolved"
 BEGLEY_SIGMA_PATH = "nuclear_envelope.begley_sigma"
 BUCKLING_FORCE_PATH = "spindle.buckling_force_illustrative"
 BUCKLING_PREFACTOR_PATH = "spindle.buckling_prefactor_A"
+BUCKLING_WINDOW_PATH = "spindle.buckling_onset_length_window_um"
 CONFINEMENT_RANGE_PATH = "confinement.epithelial_rounding_pressure"
 
 
@@ -205,6 +206,16 @@ def load_buckling_prefactor(params: dict[str, Any] | None = None) -> float:
     return float(entry["value"])
 
 
+def load_buckling_onset_window_um(params: dict[str, Any] | None = None) -> tuple[float, float]:
+    """(low, high) spindle length window for F_b(L)=A/L^4, um (Begley et al. 2026)."""
+    params = params if params is not None else load_params()
+    entry = get_entry(params, BUCKLING_WINDOW_PATH)
+    if not isinstance(entry, dict) or entry.get("value") is None:
+        raise ParameterError(f"required parameter {BUCKLING_WINDOW_PATH!r} is missing")
+    low, high = entry["value"]
+    return float(low), float(high)
+
+
 def load_confinement_range_pa(params: dict[str, Any] | None = None) -> tuple[float, float]:
     """CONTEXT_ONLY Sorce et al. 2015 epithelial-rounding pressure range, Pa."""
     params = params if params is not None else load_params()
@@ -224,6 +235,7 @@ __all__ = [
     "load_baseline",
     "load_begley_comparator",
     "load_bilayer_reference",
+    "load_buckling_onset_window_um",
     "load_buckling_prefactor",
     "load_confinement_range_pa",
     "load_params",
