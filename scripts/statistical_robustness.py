@@ -16,13 +16,13 @@ from tqdm import tqdm
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from closed_mitosis_mechanics.parameters import load_baseline
+from closed_mitosis_mechanics.parameters import load_baseline, load_confinement_range_pa  # noqa: E402
 
 OUTPUT = ROOT / "results" / "robustness_uniform_scenarios.csv"
 SEED = 20261101
 N_DRAWS = 1_000_000
 BOUNDS = (0.05, 0.10, 0.20)
-PRESSURE_CONTEXT_PA = 890.0
+PRESSURE_LOW_PA, PRESSURE_HIGH_PA = load_confinement_range_pa()  # 170, 890 Pa
 
 
 def summarize(bound: float, rng: np.random.Generator, baseline) -> list[dict[str, float]]:
@@ -65,7 +65,8 @@ def summarize(bound: float, rng: np.random.Generator, baseline) -> list[dict[str
             "p_star_positive_q025_Pa": float(positive_quantiles[0]),
             "p_star_positive_median_Pa": float(positive_quantiles[1]),
             "p_star_positive_q975_Pa": float(positive_quantiles[2]),
-            "fraction_p_star_le_890Pa": float(np.mean(p_star <= PRESSURE_CONTEXT_PA)),
+            "fraction_p_star_le_170Pa": float(np.mean(p_star <= PRESSURE_LOW_PA)),
+            "fraction_p_star_le_890Pa": float(np.mean(p_star <= PRESSURE_HIGH_PA)),
             "seed": SEED,
             "distribution_assumption": scenario,
         })

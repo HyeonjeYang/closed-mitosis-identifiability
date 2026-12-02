@@ -31,7 +31,7 @@ from closed_mitosis_mechanics.theory import (  # noqa: E402
 )
 
 OUTPUT = ROOT / "results" / "convention_comparison.csv"
-CONTEXT_PA = load_confinement_range_pa()[1]  # upper end of Sorce et al. 2015 range (890 Pa)
+CONTEXT_LOW_PA, CONTEXT_HIGH_PA = load_confinement_range_pa()  # Sorce et al. 2015: 170, 890 Pa
 
 
 def row(label: str, kappa_j: float, sigma_npm: float, fb_n: float) -> dict:
@@ -47,7 +47,8 @@ def row(label: str, kappa_j: float, sigma_npm: float, fb_n: float) -> dict:
         "mu": res.mu,
         "p_star_Pa": res.p_star_pa,
         "E_Fb": e_fb,
-        "Tcrit_890Pa": res.p_star_pa / CONTEXT_PA,
+        "Tcrit_170Pa": res.p_star_pa / CONTEXT_LOW_PA,
+        "Tcrit_890Pa": res.p_star_pa / CONTEXT_HIGH_PA,
         "threshold_status": res.threshold_status,
     }
 

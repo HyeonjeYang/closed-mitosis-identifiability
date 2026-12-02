@@ -31,8 +31,10 @@ from closed_mitosis_mechanics import (  # noqa: E402
     load_begley_comparator,
     load_bilayer_reference,
     load_buckling_prefactor,
+    load_confinement_range_pa,
 )
 from closed_mitosis_mechanics.robustness import (  # noqa: E402
+    QUERY_PRESSURE_600_PA,
     deterministic_oat,
     literature_bounded_length_scenarios,
 )
@@ -63,6 +65,7 @@ def export_baseline() -> Path:
     result = p_star(baseline.kappa_effective_ne_j, baseline.sigma_effective_ne_npm, baseline.buckling_force_n)
     f0_pn = f0_zero_pressure(baseline.kappa_effective_ne_j, baseline.sigma_effective_ne_npm) * 1.0e12
     elasticities = exact_elasticities(result.mu)
+    low_pa, high_pa = load_confinement_range_pa()
     row = {
         "kappa_eff_pN_nm": round(baseline.kappa_effective_ne_pn_nm, 9),
         "sigma_eff_pN_nm": round(baseline.sigma_effective_ne_pn_nm, 9),
@@ -70,8 +73,9 @@ def export_baseline() -> Path:
         "f0_pN": round(f0_pn, 6),
         "mu": round(result.mu, 8),
         "p_star_Pa": round(result.p_star_pa, 6),
-        "Tcrit_600Pa": round(result.p_star_pa / 600.0, 6),
-        "Tcrit_890Pa": round(result.p_star_pa / 890.0, 6),
+        "Tcrit_170Pa": round(result.p_star_pa / low_pa, 6),
+        "Tcrit_600Pa": round(result.p_star_pa / QUERY_PRESSURE_600_PA, 6),
+        "Tcrit_890Pa": round(result.p_star_pa / high_pa, 6),
         "E_Fb": round(elasticities["F_b"], 6),
         "E_kappa": round(elasticities["kappa"], 6),
         "E_sigma": round(elasticities["sigma"], 6),
@@ -157,6 +161,7 @@ def export_robustness_oat() -> Path:
             "f0_pN": round(row.f0_pn, 12),
             "mu": round(row.mu, 12),
             "p_star_Pa": round(row.p_star_pa, 6),
+            "Tcrit_min_170Pa": round(row.t_crit_170, 6),
             "Tcrit_min_600Pa": round(row.t_crit_600, 6),
             "Tcrit_min_890Pa": round(row.t_crit_890, 6),
             "p_star_within_sorce_range": row.p_star_within_sorce_range,
@@ -179,6 +184,7 @@ def export_final_paper_numbers() -> Path:
     elasticities = exact_elasticities(result.mu)
     a_pn_um4 = load_buckling_prefactor()
     l_star_um = critical_length(a_pn_um4, baseline.kappa_effective_ne_j, baseline.sigma_effective_ne_npm)
+    low_pa, high_pa = load_confinement_range_pa()
 
     def row(quantity: str, value: Any, unit: str, notes: str, convention: str = PARAMETER_CONVENTION) -> dict[str, Any]:
         return {
@@ -205,8 +211,9 @@ def export_final_paper_numbers() -> Path:
         row("f0 (zero-pressure membrane force)", round(f0_pn, 6), "pN", "f0=2*pi*sqrt(2*sigma_eff*kappa_eff)"),
         row("mu = F_b/f0", round(result.mu, 8), "dimensionless", "close to mu=1 -> large sensitivity"),
         row("p_star (illustrative)", round(result.p_star_pa, 6), "Pa", "conditional on F_b=31 pN; not a measurement"),
-        row("Tcrit_min(600 Pa)", round(result.p_star_pa / 600.0, 6), "dimensionless", "required transmission fraction"),
-        row("Tcrit_min(890 Pa)", round(result.p_star_pa / 890.0, 6), "dimensionless", "required transmission fraction"),
+        row("Tcrit_min(170 Pa)", round(result.p_star_pa / low_pa, 6), "dimensionless", "required transmission fraction"),
+        row("Tcrit_min(600 Pa)", round(result.p_star_pa / QUERY_PRESSURE_600_PA, 6), "dimensionless", "required transmission fraction"),
+        row("Tcrit_min(890 Pa)", round(result.p_star_pa / high_pa, 6), "dimensionless", "required transmission fraction"),
         row("E_Fb (exact elasticity)", round(elasticities["F_b"], 6), "dimensionless", "d ln(p*)/d ln(F_b)"),
         row("E_kappa (exact elasticity)", round(elasticities["kappa"], 6), "dimensionless", "d ln(p*)/d ln(kappa)"),
         row("E_sigma (exact elasticity)", round(elasticities["sigma"], 6), "dimensionless", "d ln(p*)/d ln(sigma)"),
