@@ -32,3 +32,13 @@ docs/
 *.zip
 overleaf_submission/
 latex_dropin/
+
+# Misc and local notes
+misc/
+
+# Secrets and local credentials
+.env
+.env.*
+*.key
+*.pem
+.claude/
