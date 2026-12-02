@@ -35,7 +35,7 @@ EXPECTED_MAIN_FIGURES = [
     "fig04_transmission_feasibility.png",
 ]
 EXPECTED_SUPPLEMENTARY_FIGURES = [
-    "figS01_parameter_robustness.png",
+    "fig05_supplementary_sensitivity.png",  # Supplementary Fig. S1
 ]
 EXPECTED_RESULT_FILES = [
     "baseline.csv",
@@ -50,7 +50,14 @@ EXPECTED_RESULT_FILES = [
 # see README.md) and the former Figure 5 was archived (not part of the
 # publication set); both are guarded here so neither can silently reappear
 # in the main/supplementary figure manifest.
-FORBIDDEN_SUBSTRINGS = ("_clean", "fig8a", "fig8b", "fig01_model_and_force_scale", "fig05_spindle_length_sensitivity")
+FORBIDDEN_SUBSTRINGS = (
+    "_clean",
+    "fig8a",
+    "fig8b",
+    "fig01_model_and_force_scale",
+    "fig05_spindle_length_sensitivity",
+    "figS01_parameter_robustness",
+)
 
 
 def _step(label: str) -> None:
@@ -134,7 +141,7 @@ def verify_output_manifest(discrepancy_pa: float) -> None:
         seen_names.add(path.name)
 
     main_ids = {p.name.split("_", 1)[0] for p in main_dir.glob("fig*.png")}
-    supp_ids = {p.name.split("_", 1)[0] for p in supp_dir.glob("figS*.png")}
+    supp_ids = {p.name.split("_", 1)[0] for p in supp_dir.glob("fig*.png")}
     if main_ids & supp_ids:
         raise RuntimeError(f"overlapping figure identifiers between main and supplementary: {main_ids & supp_ids}")
 

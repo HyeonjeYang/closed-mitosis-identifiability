@@ -339,7 +339,7 @@ def figure_s01_parameter_robustness() -> None:
     ax.set_title("Deterministic OAT stress tests (not confidence intervals)")
     ax.legend(ncol=2, fontsize=7.5, loc="upper left")
     ax.grid(color=PALE_GREY, lw=0.5)
-    _save(fig, SUPP_DIR / "figS01_parameter_robustness.png")
+    _save(fig, SUPP_DIR / "fig05_supplementary_sensitivity.png")  # Supplementary Fig. S1
 
 
 def main() -> int:
